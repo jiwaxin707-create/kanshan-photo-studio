@@ -1,0 +1,11 @@
+node_modules/
+.netlify/
+.env
+.env.*
+.local-feed/
+public/index.html
+public/studio.html
+public/shell-cache.js
+public/assets/*
+!public/assets/ai-wall/
+!public/assets/photo-study.css

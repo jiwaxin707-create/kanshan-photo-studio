@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+<meta content="#0d0b12" name="theme-color">
+<title>看山照相馆 · 进入</title>
+<style>
+  :root{
+    --tint:#ff8fab; --tint2:#ffd0dd;
+    --ink:#fff; --sub:rgba(255,255,255,.72);
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;margin:0;overflow:hidden;background:#0d0b12}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);user-select:none}
+
+  #stage{position:fixed;inset:0;overflow:hidden;background:#0d0b12}
+
+  /* ---------- 单一连续视频 ---------- */
+  .film{position:absolute;inset:0;will-change:transform,opacity;opacity:0}
+  .film.on{opacity:1}
+  .film video,.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform-origin:52% 46%;will-change:transform}
+  .film.on video,.film.on .poster{animation:kenburns 12s cubic-bezier(.3,.1,.25,1) forwards}
+  @keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-.8%,-.4%)}}
+  .film video{opacity:0;transition:opacity .8s ease}
+  .film video.ready{opacity:1}
+  .film .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,6,12,.5) 0%,rgba(8,6,12,0) 24%,rgba(8,6,12,0) 50%,rgba(8,6,12,.28) 76%,rgba(8,6,12,.88) 100%)}
+
+  /* ---------- 顶部品牌 ---------- */
+  .top{position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 22px) 24px 0;display:flex;align-items:center;justify-content:space-between;z-index:30;pointer-events:none}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .mark{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(8px);display:grid;place-items:center;overflow:hidden;box-shadow:0 4px 18px #0006;transition:transform .4s}
+  .brand .mark img{width:100%;height:100%;object-fit:cover;display:block}
+  .brand .txt{font-size:13px;letter-spacing:.16em;font-weight:700;text-shadow:0 1px 8px #0009}
+  .brand .txt small{display:block;font-size:8px;letter-spacing:.34em;opacity:.65;font-weight:500;margin-top:3px}
+  .sound{pointer-events:auto;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.22);backdrop-filter:blur(8px);color:#fff;font-size:16px;display:grid;place-items:center;cursor:pointer;transition:.2s}
+  .sound:hover{transform:scale(1.08);background:rgba(0,0,0,.4)}
+  .sound.off{opacity:.55}
+
+  /* ---------- 片尾主标题 ---------- */
+  .finale{position:absolute;inset:0;z-index:25;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;opacity:0;pointer-events:none;transform:scale(1.06);transition:opacity .9s ease,transform 1.2s var(--ease)}
+  .finale.show{opacity:1;pointer-events:auto;transform:scale(1)}
+  .finale .crest{width:110px;height:110px;border-radius:26px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px);display:grid;place-items:center;margin-bottom:20px;box-shadow:0 8px 40px #0006,0 0 40px rgba(255,255,255,.12);animation:float 4s ease-in-out infinite;overflow:hidden}
+  .finale .crest img{width:100%;height:100%;object-fit:cover;display:block}
+  @keyframes float{50%{transform:translateY(-8px)}}
+  .finale .kicker{font:600 11px/1 Menlo,monospace;letter-spacing:.42em;color:var(--tint2);margin-bottom:16px}
+  .finale h1{margin:0;font-size:clamp(42px,11vw,86px);font-weight:900;letter-spacing:.1em;line-height:1.1;text-shadow:0 4px 30px #000b,0 0 60px var(--tint)}
+  .finale .slogan{margin:18px 0 0;font-size:clamp(13px,3.6vw,18px);letter-spacing:.22em;color:var(--sub)}
+  .enter{margin-top:44px;padding:17px 46px;border:0;border-radius:999px;background:linear-gradient(135deg,#fff,var(--tint2));color:#19121d;font-size:clamp(15px,4vw,18px);font-weight:800;letter-spacing:.12em;cursor:pointer;box-shadow:0 10px 36px rgba(0,0,0,.4),0 0 0 6px rgba(255,255,255,.12);transition:transform .2s var(--ease),box-shadow .2s;position:relative;overflow:hidden}
+  .enter:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 44px rgba(0,0,0,.45),0 0 0 8px rgba(255,255,255,.16)}
+  .enter:active{transform:scale(.97)}
+  .enter::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);transform:skewX(-24deg);animation:sheen 3.4s ease-in-out infinite}
+  @keyframes sheen{0%,55%{left:-60%}85%,100%{left:130%}}
+  .enter .arrow{margin-left:8px;display:inline-block;transition:transform .2s}
+  .enter:hover .arrow{transform:translateX(4px)}
+  .finale .hint{margin-top:18px;font-size:11px;letter-spacing:.1em;color:rgba(255,255,255,.45)}
+
+  /* ---------- 底部：王者风格单条长进度 ---------- */
+  .bottom{position:absolute;left:0;right:0;bottom:0;padding:0 24px calc(env(safe-area-inset-bottom) + 28px);z-index:30}
+  .track{position:relative;height:4px;border-radius:4px;background:rgba(255,255,255,.18);overflow:visible;box-shadow:0 0 0 1px rgba(255,255,255,.05)}
+  .track .fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;background:linear-gradient(90deg,var(--tint),var(--tint2),#fff);box-shadow:0 0 14px var(--tint),0 0 30px var(--tint);transition:background .6s}
+  .track .fill::after{content:"";position:absolute;right:-2px;top:50%;width:8px;height:8px;border-radius:50%;background:#fff;transform:translateY(-50%);box-shadow:0 0 12px #fff,0 0 22px var(--tint2)}
+  .meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font:600 10px/1 Menlo,Consolas,monospace;letter-spacing:.18em;color:rgba(255,255,255,.62)}
+  .skip{pointer-events:auto;border:0;background:none;color:rgba(255,255,255,.72);font:600 11px/1 Menlo,monospace;letter-spacing:.14em;cursor:pointer;padding:8px 0 8px 12px;transition:color .2s}
+  .skip:hover{color:#fff}
+
+  /* ---------- 加载遮罩 ---------- */
+  .loader{position:absolute;inset:0;z-index:60;background:#0d0b12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .6s ease}
+  .loader.gone{opacity:0;pointer-events:none}
+  .loader .lmark{width:72px;height:72px;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;overflow:hidden;animation:breathe 1.6s ease-in-out infinite;box-shadow:0 0 40px rgba(255,255,255,.14)}
+  .loader .lmark img{width:100%;height:100%;object-fit:cover;display:block}
+  @keyframes breathe{50%{transform:scale(1.1) rotate(6deg)}}
+  .loader .lt{font-size:13px;letter-spacing:.24em;color:rgba(255,255,255,.8)}
+  .loader .lbar{width:180px;height:2px;background:rgba(255,255,255,.18);border-radius:2px;overflow:hidden}
+  .loader .lbar i{display:block;height:100%;width:0;background:var(--tint2);transition:width .2s}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001s!important;transition-duration:.01s!important}
+  }
+</style><!-- opening-style -->
+</head>
+<body>
+<div id="stage">
+  <!-- 单一连续视频由JS注入 -->
+  <div class="top">
+    <div class="brand">
+      <div class="mark"><img alt="刘看山" src="assets/studio-film/ks-avatar.png"></div>
+      <div class="txt">看山照相馆<small>KANSHAN PHOTO STUDIO</small></div>
+    </div>
+    <button class="sound off" id="soundBtn" aria-label="播放开场音乐" aria-pressed="false">♪</button>
+  </div>
+
+  <div class="finale" id="finale" inert>
+    <div class="crest"><img alt="刘看山打招呼" src="assets/studio-film/ks-wave.gif"></div>
+    <div class="kicker">YOUR CITY · YOUR STORY</div>
+    <h1>看山照相馆</h1>
+    <p class="slogan">下一站，去哪里都由你定</p>
+    <a class="enter" id="enterBtn" href="./studio.html">进入看山照相馆<span class="arrow">→</span></a>
+    <div class="hint">点一下，开始收集你的城市记忆</div>
+  </div>
+
+  <div class="bottom">
+    <div class="track" id="track"><div class="fill" id="fill"></div></div>
+    <div class="meta"><span id="metaLeft">LOADING · 0%</span><button class="skip" id="skipBtn">跳过开场 ›</button></div>
+  </div>
+
+  <div class="loader" id="loader">
+    <div class="lmark"><img alt="刘看山" src="assets/studio-film/ks-avatar.png"></div>
+    <div class="lt">正在冲洗你的看山记忆…</div>
+    <div class="lbar"><i id="lbarFill"></i></div>
+  </div>
+</div>
+
+<!-- opening-script -->
+</body>
+</html>

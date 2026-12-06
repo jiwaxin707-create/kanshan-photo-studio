@@ -1,0 +1,9 @@
+.enter{text-decoration:none}
+#stage{background:#1b1720}
+.loader{pointer-events:none}
+@media (min-aspect-ratio:1/1){
+  .film{background:linear-gradient(90deg,#251f26b0,#17151b55,#251f26b0),url('assets/studio-film/poster1.jpg') center/cover}
+  .film::before{content:'';position:absolute;inset:0;backdrop-filter:blur(40px);background:#17121b80}
+  .film.on video,.film.on .poster{object-fit:contain;transform:none;animation:none}
+}
+@media(max-height:480px){.finale .crest{width:52px;height:52px;margin-bottom:8px}.finale h1{font-size:36px}.enter{margin-top:18px;padding:10px 28px}.finale .hint{display:none}}

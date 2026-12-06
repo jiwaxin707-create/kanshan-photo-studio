@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <script>if (location.search === "?v=wall-voice" && !location.hash) location.replace("./");</script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f6ee" />
+    <title>刘看山灵感扭蛋机 · 城市拍照搭子</title>
+    <link rel="icon" href="assets/kanshan-icon.webp" />
+    <!-- studio-style -->
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#home"
+        ><span class="brand-icon">◒</span> 看山照相馆</a
+      >
+      <nav aria-label="主要导航">
+        <a href="#home">扭蛋机</a><a href="#wall">返图广场</a
+        ><a href="#album">我的相册</a>
+      </nav>
+    </header>
+    <main id="home">
+      <section class="hero ks-home">
+        <div class="hero-copy">
+          <div class="edition">
+            <span></span> 刘看山灵感扭蛋机 <i>/</i> <b id="editionCity">广州特辑</b>
+          </div>
+          <h1><span>今天去哪拍？</span><br /><em>扭一颗</em>就出发。</h1>
+          <p>
+            选一座城，把想拍的感觉告诉刘看山。你的机位、穿搭和姿势，都在一张拍立得里。
+          </p>
+          <div class="city-picker" id="cityPicker" role="group" aria-label="选择拍摄城市">
+            <button type="button" data-city="广州" aria-pressed="true">广州</button>
+            <button type="button" data-city="深圳" aria-pressed="false">深圳</button>
+            <button type="button" data-city="上海" aria-pressed="false">上海</button>
+            <button type="button" data-city="北京" aria-pressed="false">北京</button>
+          </div>
+          <div class="actions">
+            <button class="primary" id="begin" disabled>
+              放入拍摄心愿 <span aria-hidden="true">↗</span></button
+            ><button class="plain" id="explore" disabled>先逛机位地图</button>
+          </div>
+          <div class="on-duty">
+            <img loading="lazy" src="assets/kanshan-icon.webp" alt="" /><span
+              ><b>刘看山值班中</b><small id="duty"></small
+            ></span>
+          </div>
+        </div>
+        <div class="ks-counter">
+          <div class="ks-display">
+            <button type="button" class="ks-postcard" id="cityPostcard" aria-label="查看城市机位">
+              <img id="cityPostcardImage" data-spot="huacheng" alt="广州 · 花城广场地标实景" />
+              <span class="ks-postcard-name" id="cityPostcardName">花城广场</span>
+              <span class="ks-postcard-link">看机位 ↗</span>
+            </button>
+            <button type="button" class="studio" id="machineStart" aria-label="转动刘看山灵感扭蛋机" disabled>
+              <span>开始扭蛋</span>
+            </button>
+          </div>
+          <small class="ks-postcard-credit"><a id="cityPostcardSource" target="_blank" rel="noopener noreferrer"></a><span aria-hidden="true"> · </span><a id="cityPostcardLicense" target="_blank" rel="noopener noreferrer"></a></small>
+        </div>
+      </section>
+      <section class="locations" id="locations">
+        <div class="section-head">
+          <div>
+            <div class="kicker">CITY FIELD NOTES</div>
+            <h2 id="notesTitle">广州机位手记</h2>
+          </div>
+          <button class="plain" id="mapBtn" disabled>查看地图 ↗</button>
+        </div>
+        <div class="grid" id="spotCards"></div>
+      </section>
+    </main>
+    <main id="wall" hidden>
+      <div class="page-head">
+        <div class="kicker">COMMUNITY CONTACT SHEET</div>
+        <h1><span id="wallCity"></span>返图广场</h1>
+        <p>选一座城，看看怎么拍，也可以贴上你的现场实拍。</p>
+        <div class="city-picker" id="wallPicker" role="group" aria-label="选择返图城市"></div>
+      </div>
+      <div id="publicFeed"></div>
+    </main>
+    <main id="album" hidden>
+      <div class="page-head">
+        <div class="kicker">MY CONTACT SHEET</div>
+        <h1>我的相册</h1>
+        <p>在这台设备上，找回你的拍立得、返图和看山来信。</p>
+      </div>
+      <div id="myFeed"></div>
+    </main>
+    <footer>
+      <span class="brand small"
+        ><span class="brand-icon">◒</span> 看山照相馆</span
+      ><a class="textbtn" id="windReplay" href="./?intro=1">观看开场影集</a
+      ><button class="textbtn" id="sources">素材与技术</button
+      ><a href="original.html" id="classic">经典扭蛋机</a>
+    </footer>
+    <dialog id="sheet">
+      <div class="dialog-head">
+        <span class="kicker" id="dialogLabel"></span
+        ><button id="close" aria-label="关闭">×</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <!-- studio-script -->
+    <script>
+      const previewVersion = new URLSearchParams(location.search).get("v");
+      if (previewVersion) {
+        const replay = document.getElementById("windReplay");
+        const url = new URL(replay.href);
+        url.searchParams.set("v", previewVersion);
+        replay.href = url.href;
+      }
+      if ("serviceWorker" in navigator && window.isSecureContext) {
+        document.addEventListener("DOMContentLoaded", () => {
+          const remember = async () => {
+            try {
+              await navigator.serviceWorker.register("./shell-cache.js", {updateViaCache: "none"});
+              const registration = await navigator.serviceWorker.ready;
+              registration.active?.postMessage("remember-entrance");
+            } catch {}
+          };
+          if ("requestIdleCallback" in window) requestIdleCallback(remember, {timeout:3000});
+          else setTimeout(remember, 1000);
+        }, {once: true});
+      }
+    </script>
+  </body>
+</html>

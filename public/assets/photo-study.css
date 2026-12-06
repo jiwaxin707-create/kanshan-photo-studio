@@ -1,0 +1,154 @@
+.photo-study {
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+.study-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0;
+}
+.study-modes button {
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #eef1e7;
+  color: #334d40;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.study-modes button[aria-pressed="true"] {
+  color: #fffef2;
+  background: #274e3e;
+}
+.study-caption {
+  margin: 0;
+  min-height: 3.4em;
+  line-height: 1.65;
+  font-size: 14px;
+}
+details.study-field {
+  margin: 9px 0 12px;
+  padding: 9px 0;
+}
+.study-field summary {
+  font-weight: 700;
+  font-size: 15px;
+}
+.study-steps {
+  display: grid;
+  grid-template-columns: 3.6em 1fr;
+  gap: 6px 4px;
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 9px 0 0;
+}
+.study-steps dt {
+  font-weight: 700;
+}
+.study-steps dd {
+  margin: 0;
+}
+.study-source {
+  border-left: 3px solid #a2bd9f;
+  padding-left: 10px;
+}
+.study-source a {
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 660;
+}
+.study-source small,
+.study-source p {
+  display: block;
+  margin: 3px 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.social-notes {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-left: 3px solid #bc6b55;
+  background: #f8f3ed;
+  border-radius: 0 8px 8px 0;
+}
+.social-notes h4 {
+  margin: 0 0 4px;
+  color: #773c2e;
+  font-size: 14px;
+}
+.note-entry p,
+.note-entry small {
+  display: block;
+  margin: 4px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.note-entry a {
+  display: inline-block;
+  padding: 8px 0;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#poseOnSite {
+  margin-bottom: 12px;
+}
+.reference-switch {
+  display: flex;
+  gap: 3px;
+  width: fit-content;
+  margin: 12px 0;
+  padding: 3px;
+  background: #e9ede3;
+  border-radius: 12px;
+}
+.reference-switch button {
+  padding: 9px 14px;
+  min-height: 42px;
+  border-radius: 9px;
+  font-weight: 650;
+  font-size: 15px;
+  color: #516257;
+  background: transparent;
+}
+.reference-switch button[aria-pressed="true"] {
+  background: #fffef9;
+  color: #193e32;
+  box-shadow: 0 1px 4px #23392b24;
+}
+.photo-paper .actions {
+  margin: 12px 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.photo-paper .actions button {
+  padding: 10px 6px;
+}
+.note-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.note-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.note-entry strong {
+  display: block;
+  line-height: 1.45;
+}
+.portrait-film {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/10;
+  border: 0;
+  margin: 8px 0;
+}
+.portrait-caption > strong {
+  display: block;
+  margin-top: 6px;
+}

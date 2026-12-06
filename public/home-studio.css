@@ -1,0 +1,117 @@
+.ks-home {
+  --studio-green: #163e35;
+  --studio-red: #b83b25;
+  grid-template-columns: minmax(260px,.88fr) minmax(380px,1.12fr);
+  gap:clamp(22px,4vw,65px); padding-block:clamp(28px,4vw,60px);
+}
+.ks-home .hero-copy {min-width:0;}
+.ks-home .edition {color:#486052; font-size:12px; letter-spacing:.03em;}
+.ks-home h1 {
+  font-family:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;
+  font-weight:900;color:#153e33;font-size:clamp(48px,5.35vw,78px);line-height:1.15;letter-spacing:-.08em;
+  margin:20px 0 16px;
+}
+.ks-home h1 em {color:var(--studio-red);}
+.ks-home .hero-copy>p {max-width:31em;font-size:15px;line-height:1.72;}
+.ks-home .primary {background:var(--studio-red);border:1px solid #a03521;box-shadow:0 2px 0 #822e20;}
+.ks-home .primary:hover {background:#a83724;}
+.ks-home .on-duty {display:none;}
+.ks-counter {min-width:0;position:relative;}
+.ks-display {
+  position:relative;isolation:isolate;overflow:hidden;height:clamp(350px,34vw,470px);
+  border:1px solid #94b5a4;border-radius:20px;
+  background-color:#c1dbc9;
+  background-image:radial-gradient(ellipse at 55% 15%,#fffce5bb 0,transparent 65%),
+    linear-gradient(108deg,#8fb3a563 0,transparent 35%),
+    linear-gradient(#edf5de88 1px,transparent 2px),linear-gradient(90deg,#edf5de88 1px,transparent 2px);
+  background-size:auto,auto,48px 48px,48px 48px;
+  box-shadow:inset 0 0 22px #53766222,0 3px 0 #f0eddf,0 4px 0 #bec6ad;
+}
+.ks-display::before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(126deg,transparent 8%,#fffdea45 9%,#fffdea38 15%,transparent 16%,transparent 23%,#fffdea42 24%,#fffdea38 32%,transparent 33%);
+}
+.ks-display::after {
+  content:"";position:absolute;inset:78% 0 0;z-index:-1;
+  background:linear-gradient(#95ac96,#d5d9bf 11%,#dce1c9 40%,#ece6d1);
+  border-top:1px solid #f5efd9;
+}
+.ks-home .ks-display .studio {
+  position:absolute;inset:0 0 0 auto;width:64%;height:100%;border:0;background:transparent;
+  border-radius:0;overflow:visible;box-shadow:none;padding:0;
+}
+.ks-display .ks-studio-home .ks-studio-frame {background:transparent;overflow:visible;}
+.ks-display .ks-studio-frame::before {display:none;}
+.ks-display .ks-start-label {display:none;}
+.ks-postcard {
+  position:absolute;z-index:2;top:19%;left:4.4%;width:32%;text-align:left;margin:0;
+  background:#fffaf0;padding:clamp(6px,.8vw,11px);color:#214b40;
+  transform:rotate(-8deg);transform-origin:50% 75%;
+  box-shadow:1px 3px 3px #3f503b36,7px 11px 16px #3d564734,inset 0 0 0 1px #fffdf6;
+}
+.ks-postcard::before {
+  content:"";position:absolute;z-index:1;width:39%;height:10%;left:32%;top:-4%;
+  background:repeating-linear-gradient(116deg,#d6a66e17,#d6a66e17 2px,#f0d49d33 3px),#e1c395d9;
+  border-inline:1px dashed #b2996d99;transform:rotate(2.5deg);
+}
+.ks-postcard img {display:block;width:100%;aspect-ratio:.96;object-fit:cover;object-position:56% 50%;background:#c2d4bf;}
+.ks-postcard-name {
+  display:block;padding:8px 0 2px;font:700 clamp(14px,1.7vw,24px)/1.2 "Songti SC","STSong","SimSun",serif;
+  overflow-wrap:anywhere;
+}
+.ks-postcard-link{display:block;font-size:12px;color:#536258;line-height:1.4;}
+.ks-postcard:hover {transform:rotate(-5deg) translateY(-2px);}
+.ks-postcard-credit {display:block;text-align:right;font-size:11px;line-height:1.55;color:#57655a;margin:6px 2px 0;}
+.ks-postcard-credit a {text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:4px 0;}
+@media(max-width:760px){
+  .ks-home.hero {
+    display:grid;grid-template-columns:1fr;grid-template-areas:"edition" "title" "intro" "cities" "machine" "actions";
+    gap:9px;padding-block:18px 24px;
+  }
+  .ks-home .edition {font-size:11px;}
+  .ks-home h1 {
+    margin:0;font-size:clamp(34px,9.7vw,52px);line-height:1.12;
+    letter-spacing:-.065em;
+  }
+  .ks-home h1 br {display:block;}
+  .ks-home .hero-copy>p {font-size:14px;line-height:1.55;}
+  .ks-home .city-picker {margin-block:3px 1px;}
+  .ks-counter {grid-area:machine;}
+  .ks-display {height:clamp(216px,58vw,350px);border-radius:15px;background-size:auto,auto,31px 31px,31px 31px;}
+  .ks-postcard {top:21%;left:7%;width:30%;}
+  .ks-postcard-credit {font-size:10px;line-height:1.4;margin:3px 0 0;}
+  .ks-home .actions {gap:8px;}
+}
+@media(prefers-reduced-motion:no-preference){
+  .ks-postcard {transition:transform .24s ease-out;}
+  .ks-postcard.ks-change img{animation:ks-print-in .34s ease-out;}
+}
+@keyframes ks-print-in {from{opacity:.35;filter:saturate(.6);}to{opacity:1;filter:saturate(1);}}
+#wishForm #presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 4px 0 14px;
+}
+#wishForm #presets .chip {
+  min-height: 42px;
+  padding: 5px 2px;
+  border-radius: 8px;
+  color: #234d42;
+  background: #eff3e9;
+  font-weight: 600;
+}
+#wishForm #presets .chip[aria-pressed="true"] {
+  color: #fff;
+  background: #26584b;
+  border-color: #26584b;
+}
+#wishForm label small, #wishForm summary small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  margin-left: 4px;
+}
+#wishForm #wish { min-height: 62px; }
+#wishForm :is(details, .wide) { margin-block: 10px 0; }
+#wishForm #wishNotice:not(:empty) { margin-top: 8px; color: #8f3524; }

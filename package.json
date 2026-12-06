@@ -1,0 +1,19 @@
+{
+  "name": "kanshan-public-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "netlify-cli": "^27.20.1"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "assets": "node scripts/restore-assets.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && netlify dev",
+    "test": "node qa/hosting.mjs"
+  }
+}
