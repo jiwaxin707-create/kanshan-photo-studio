@@ -99,7 +99,7 @@
     skipBtn.hidden=true; finale.inert=false; finale.classList.add('show');
   }
   enterBtn.href=target.href;
-  skipBtn.addEventListener('click',()=>{finish();enterBtn.focus()});
+  skipBtn.href=target.href;
   soundBtn.addEventListener('click',()=>{
     if(audioOn)stopMusic(); else startMusic();
     soundBtn.classList.toggle('off',!audioOn);

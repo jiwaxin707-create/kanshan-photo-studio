@@ -63,8 +63,11 @@
   .track .fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;background:linear-gradient(90deg,var(--tint),var(--tint2),#fff);box-shadow:0 0 14px var(--tint),0 0 30px var(--tint);transition:background .6s}
   .track .fill::after{content:"";position:absolute;right:-2px;top:50%;width:8px;height:8px;border-radius:50%;background:#fff;transform:translateY(-50%);box-shadow:0 0 12px #fff,0 0 22px var(--tint2)}
   .meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font:600 10px/1 Menlo,Consolas,monospace;letter-spacing:.18em;color:rgba(255,255,255,.62)}
-  .skip{pointer-events:auto;border:0;background:none;color:rgba(255,255,255,.72);font:600 11px/1 Menlo,monospace;letter-spacing:.14em;cursor:pointer;padding:8px 0 8px 12px;transition:color .2s}
-  .skip:hover{color:#fff}
+  .opening-actions{display:flex;align-items:center;gap:7px}
+  .skip{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #ffffff85;border-radius:999px;background:#141219ce;color:white;font:600 14px/1.2 system-ui,sans-serif;text-decoration:none}
+  .skip:hover,.skip:focus-visible{background:#312d35;outline:2px solid white}
+  .skip[hidden]{display:none}
+  @media(max-width:360px){.top{padding-inline:12px}.brand .txt small{display:none}}
 
   /* ---------- 加载遮罩 ---------- */
   .loader{position:absolute;inset:0;z-index:60;background:#0d0b12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .6s ease}
@@ -89,7 +92,7 @@
       <div class="mark"><img alt="刘看山" src="assets/studio-film/ks-avatar.png"></div>
       <div class="txt">看山照相馆<small>KANSHAN PHOTO STUDIO</small></div>
     </div>
-    <button class="sound off" id="soundBtn" aria-label="播放开场音乐" aria-pressed="false">♪</button>
+    <div class="opening-actions"><button class="sound off" id="soundBtn" aria-label="播放开场音乐" aria-pressed="false">♪</button><a class="skip" id="skipBtn" href="./studio.html">跳过开场，直接进入</a></div>
   </div>
 
   <div class="finale" id="finale" inert>
@@ -103,7 +106,7 @@
 
   <div class="bottom">
     <div class="track" id="track"><div class="fill" id="fill"></div></div>
-    <div class="meta"><span id="metaLeft">LOADING · 0%</span><button class="skip" id="skipBtn">跳过开场 ›</button></div>
+    <div class="meta"><span id="metaLeft">LOADING · 0%</span></div>
   </div>
 
   <div class="loader" id="loader">
