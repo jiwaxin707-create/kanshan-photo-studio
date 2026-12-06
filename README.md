@@ -49,7 +49,7 @@ npm test
 
 公开版使用 Netlify Functions 与 Netlify Blobs，发布后的返图可跨设备查看。个人相册留在原浏览器。自拍与试拍由浏览器本机分析。点击发送聊天消息时，服务器会收到最近的对话、人格和页面地点标签。
 
-独立部署时运行 `npm run assets`、`npm run build`，发布目录为 `public`，函数目录为 `netlify/functions`。云端聊天从服务端读取 `OPENAI_BASE_URL` 和 `OPENAI_API_KEY`。要启用知乎官方检索，在 Functions 生产环境设置 `ZHIHU_ACCESS_SECRET` 和 `ZHIHU_SEARCH_ENABLED=1`。具体配额选项见 `reference-links.mjs`。比赛站的密钥和公开返图记录仅在比赛站服务端管理。
+独立部署时运行 `npm run assets`、`npm run build`，发布目录为 `public`，函数目录为 `netlify/functions`。云端聊天从服务端读取 `OPENAI_BASE_URL` 和 `OPENAI_API_KEY`。要启用知乎官方检索，在 Functions 生产环境设置 `ZHIHU_ACCESS_SECRET` 和 `ZHIHU_SEARCH_ENABLED=1`。本站不另设知乎搜索次数上限。设置 `ZHIHU_FREE_PREVIEW=1` 时，仅在知乎返回可用免费额度时发起搜索。比赛站的密钥和公开返图记录仅在比赛站服务端管理。
 
 ## 署名与数据来源
 

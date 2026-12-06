@@ -211,7 +211,6 @@ async function originalFor(platform,queries,evidence,lookup) {
     return {status:completed?"empty":"unavailable",issue:error.code==="rate_limited"?"rate_limited":"index_unavailable"};
   }
 }
-let previewSearchCalls = 0;
 function mentionsLocalPhotography(content,landmark) {
   if (!landmark || typeof content!=="string") return false;
   const segments=content.replace(/<\/(?:p|li|h[1-6])>|<br\s*\/?>/gi,"。").replace(/<[^>]+>/g," ").split(/[。！？!?；;\r\n]/);
@@ -225,14 +224,6 @@ async function officialZhihu(query,env,landmark) {
   url.search = new URLSearchParams({Query:query, Count:"10"});
   try {
     if (env.ZHIHU_FREE_PREVIEW === "1") {
-      const limit = Number(env.ZHIHU_PREVIEW_LIMIT);
-      if (!Number.isSafeInteger(limit) || limit <= 0) return {status:"quota_unavailable"};
-      if (env.reserveSearchCall) {
-        if (!(await env.reserveSearchCall(limit))) return {status:"quota_unavailable"};
-      } else {
-        if (previewSearchCalls >= limit) return {status:"quota_unavailable"};
-        previewSearchCalls++;
-      }
       const quota = await fetch("https://developer.zhihu.com/api/v1/quota?APIIDs=zhihu_search",{
         headers:{Authorization:`Bearer ${env.ZHIHU_ACCESS_SECRET}`,"X-Request-Timestamp":String(Math.floor(Date.now()/1000))},
         signal:AbortSignal.timeout(3500),cache:"no-store",redirect:"error",
@@ -241,7 +232,7 @@ async function officialZhihu(query,env,landmark) {
       const balance = JSON.parse(await boundedText(quota.body,10000));
       const left = balance.Code===0 && Array.isArray(balance.Data) &&
         balance.Data.find(row=>row.APIID==="zhihu_search")?.RemainingQuota;
-      if (!Number.isSafeInteger(left) || left <= limit) return {status:"quota_unavailable"};
+      if (!Number.isSafeInteger(left) || left <= 0) return {status:"quota_unavailable"};
     }
     const response = await fetch(url,{
       headers:{

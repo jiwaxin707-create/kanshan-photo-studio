@@ -4,7 +4,7 @@
   const lookups = new WeakMap();
   const officialIssues = {
     empty:"本次条件下没有匹配的原帖", unavailable:"服务暂不可用",
-    quota_unavailable:"当前测试额度暂不可用", disabled:"搜索未开启", not_configured:"服务尚未配置",
+    quota_unavailable:"知乎平台额度暂不可用", disabled:"搜索未开启", not_configured:"服务尚未配置",
     rate_limited:"当前请求受限", authentication_failed:"凭据验证失败",
     permission_denied:"缺少调用权限", invalid_request:"未能处理本次搜索条件",
   };

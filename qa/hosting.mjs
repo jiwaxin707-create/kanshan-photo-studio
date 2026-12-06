@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { getStore, setEnvironmentContext } from "@netlify/blobs";
+import { setEnvironmentContext } from "@netlify/blobs";
 import { BlobsServer } from "@netlify/blobs/server";
 import posts from "../netlify/functions/posts.mjs";
 import search from "../netlify/functions/reference-links.mjs";
@@ -40,11 +40,12 @@ try {
 
   Object.assign(process.env,{ZHIHU_ACCESS_SECRET:"mock", ZHIHU_FREE_PREVIEW:"1", ZHIHU_SEARCH_ENABLED:"1", ZHIHU_PREVIEW_LIMIT:"2"});
   let calls = 0;
+  let remaining = 1;
   globalThis.fetch = (input, init) => {
     const url = new URL(input.url || input);
     if (["localhost","127.0.0.1"].includes(url.hostname)) return realFetch(input,init);
     if (url.hostname !== "developer.zhihu.com") return Promise.resolve(new Response("", {status:503}));
-    if (url.pathname.endsWith("/quota")) return Promise.resolve(Response.json({Code:0,Data:[{APIID:"zhihu_search",RemainingQuota:99}]}));
+    if (url.pathname.endsWith("/quota")) return Promise.resolve(Response.json({Code:0,Data:[{APIID:"zhihu_search",RemainingQuota:remaining}]}));
     calls++;
     return Promise.resolve(Response.json({Code:0,Data:{Items:[{Title:"广州沙面建筑街景摄影机位", Url:"https://zhuanlan.zhihu.com/p/123456789", AuthorName:"本地测试"}]}}));
   };
@@ -58,10 +59,11 @@ try {
   assert.equal(await lookup(),"ok");
   await server.stop();
   await start();
+  assert.equal(await lookup(),"ok");
+  remaining = 0;
   assert.equal(await lookup(),"quota_unavailable");
-  assert.equal(await getStore({name:"camera-search-budget",consistency:"strong"}).get("zhihu-searches-used",{type:"json"}), 2);
-  assert.equal(calls,2);
-  console.log("PASS search allowance persists across function restarts");
+  assert.equal(calls,3);
+  console.log("PASS search continues beyond the former site allowance");
 } finally {
   globalThis.fetch = realFetch;
   await server?.stop();
